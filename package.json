@@ -19,6 +19,7 @@
     "check:doc-refs": "node scripts/check-doc-refs.mjs",
     "check:unicode": "node scripts/check-unicode.mjs",
     "check:licenses": "node scripts/check-licenses.mjs",
+    "list:features": "node scripts/list-features.mjs",
     "build": "turbo run build"
   },
   "devDependencies": {
