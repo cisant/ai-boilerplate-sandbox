@@ -65,4 +65,11 @@ describe('list-features.mjs', () => {
     assert.equal(result.status, 0, result.stderr);
     assert.equal(result.stdout, 'Nenhuma demanda em .sdd/features/.\n');
   });
+
+  test('prints the empty message and exits 0 when .sdd/features/ does not exist', () => {
+    rmSync(join(sandbox, '.sdd'), { recursive: true, force: true });
+    const result = run();
+    assert.equal(result.status, 0, result.stderr);
+    assert.equal(result.stdout, 'Nenhuma demanda em .sdd/features/.\n');
+  });
 });
