@@ -52,6 +52,7 @@ Onde as coisas estão. As regras estão em [`EXECUTION-CONTRACT.md`](EXECUTION-C
 | `scripts/check-doc-refs.mjs` | Falha se um link da documentação aponta para arquivo que não existe | IMPLEMENTADO |
 | `scripts/check-licenses.mjs` | Falha se um pacote instalado tem licença fora de `.github/license-policy.json` (`security.md` §5) | IMPLEMENTADO |
 | `scripts/check-unicode.mjs` | Falha se um arquivo de texto tem caractere invisível ou bidirecional (`security.md` §7) | IMPLEMENTADO |
+| `scripts/list-features.mjs` | Lista as demandas de `.sdd/features/`, uma linha `<AAAA-MM-DD>  <slug>` por pasta, da mais antiga para a mais nova (`pnpm list:features`) | IMPLEMENTADO |
 | `.github/renovate.json` | Atualização de dependências, Actions e imagens, sem automerge | IMPLEMENTADO |
 | Tarefa de raiz `test:tooling` | Testes de hooks, scripts e `.gitattributes` com `node:test` | IMPLEMENTADO |
 
@@ -70,6 +71,7 @@ pnpm install                 # também ativa os hooks de .githooks/ (script prep
 pnpm verify                  # §6: lint, formatação, typecheck, testes, ferramental, docs, build
 pnpm test:coverage           # testes com o piso de cobertura
 pnpm format                  # aplica o Prettier
+pnpm list:features           # lista as demandas de .sdd/features/
 ```
 
 ## Ambientes
