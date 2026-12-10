@@ -23,6 +23,7 @@ Closes #
 - [ ] Docs atualizadas quando aplicável (`MAP.md`, `knowledge/`, ADR, threat model)
 - [ ] Textos voltados ao usuário em pt-BR e sem travessão
 - [ ] Nenhum check, teste, regra de lint, `deny` ou hook desligado, pulado ou afrouxado
+- [ ] Rollback: a mudança pode ser revertida só com o revert do PR, ou o passo manual está descrito acima.
 
 ## Checklist de segurança (`.sdd/knowledge/contexts/security.md`)
 
