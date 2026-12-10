@@ -30,7 +30,7 @@ O template de PR não lembra quem abre o PR de dizer se a mudança precisa de ro
 | # | Critério (Dado / Quando / Então) | Verificado por |
 |---|---|---|
 | 1 | `.github/pull_request_template.md` tem exatamente o item `- [ ] Rollback: a mudança pode ser revertida só com o revert do PR, ou o passo manual está descrito acima.`, uma vez, como último item do primeiro checklist (o que começa em "Critérios de aceite atendidos") | `scripts/scripts.test.mjs`, bloco `.github/pull_request_template.md`, rodado pelo `pnpm test:tooling` |
-| 2 | Nenhum outro arquivo de `.github/` muda | `git diff --name-only main -- .github` lista só o template |
+| 2 | Nenhum outro arquivo de `.github/` muda | `git diff --name-only main...HEAD -- .github` lista só o template |
 | 3 | `pnpm verify` verde | `pnpm verify` |
 
 ## Execução
@@ -44,7 +44,7 @@ O template de PR não lembra quem abre o PR de dizer se a mudança precisa de ro
 
 - `pnpm test:tooling`
 - `pnpm verify`
-- `git diff --name-only main -- .github`
+- `git diff --name-only main...HEAD -- .github`
 
 ## Riscos
 
