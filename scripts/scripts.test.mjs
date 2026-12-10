@@ -106,3 +106,24 @@ describe('.github/CODEOWNERS', () => {
     });
   }
 });
+
+describe('.github/pull_request_template.md', () => {
+  const ROLLBACK_ITEM =
+    '- [ ] Rollback: a mudança pode ser revertida só com o revert do PR, ou o passo manual está descrito acima.';
+  const lines = readFileSync(join(REPO_ROOT, '.github', 'pull_request_template.md'), 'utf8').split('\n');
+  const firstChecklistStart = lines.findIndex((line) =>
+    line.startsWith('- [ ] Critérios de aceite atendidos'),
+  );
+  const firstChecklistLength = lines
+    .slice(firstChecklistStart)
+    .findIndex((line) => !line.startsWith('- [ ]'));
+  const firstChecklist = lines.slice(firstChecklistStart, firstChecklistStart + firstChecklistLength);
+
+  test('has the rollback item exactly once', () => {
+    assert.equal(lines.filter((line) => line === ROLLBACK_ITEM).length, 1);
+  });
+
+  test('ends the checklist that starts at "Critérios de aceite atendidos" with the rollback item', () => {
+    assert.equal(firstChecklist.at(-1), ROLLBACK_ITEM);
+  });
+});
