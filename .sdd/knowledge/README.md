@@ -1,0 +1,29 @@
+# `knowledge/`: mapa do código real
+
+> Guias vivos. Existem para o agente responder pela documentação em vez de varrer o código. O
+> contrato os mantém honestos (§5: mudou o comportamento, corrige o guia no mesmo PR).
+
+## Princípios
+
+- **Responda pelo conhecimento antes de varrer código.** Busca no código é dirigida e só quando a
+  documentação não cobre.
+- **Análise feita para uma demanda não vem para cá:** fica na pasta da demanda.
+
+## Pastas e gatilhos
+
+| Arquivo | Leia quando a tarefa… |
+|---|---|
+| [`contexts/code.md`](contexts/code.md) | toca qualquer código |
+| [`contexts/security.md`](contexts/security.md) | toca qualquer código, dependência, CI ou `.claude/` |
+| [`contexts/scalability.md`](contexts/scalability.md) | toca consulta, lista, cache, job, fila ou um caminho quente |
+| [`contexts/resilience.md`](contexts/resilience.md) | adiciona ou muda chamada a dependência externa (HTTP, banco, cache, fila, SDK), webhook, job ou escrita em mais de um sistema |
+| [`contexts/observability.md`](contexts/observability.md) | adiciona caminho de falha, dependência externa, jornada do usuário ou evento de segurança ou dinheiro |
+| [`contexts/release.md`](contexts/release.md) | muda esquema ou dados, um contrato consumido por outro, cria feature flag, ou é arriscada de expor de uma vez |
+| [`playbooks/README.md`](playbooks/README.md) | casa com um gatilho do índice |
+
+Os módulos aplicados acrescentam contextos (ex.: `contexts/web.md`, `contexts/llm.md`) e a linha
+deles nesta tabela; quem aplica um módulo num projeto que já existia acrescenta a linha à mão (o
+instalador mostra qual). Contexto novo só quando a área tiver armadilhas próprias.
+
+Cada contexto termina num checklist. Antes de dizer que terminou, percorra o checklist de cada
+contexto que a tarefa acionou, item a item contra o diff.

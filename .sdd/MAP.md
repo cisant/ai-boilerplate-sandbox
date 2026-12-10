@@ -1,0 +1,98 @@
+# Mapa
+
+Onde as coisas estão. As regras estão em [`EXECUTION-CONTRACT.md`](EXECUTION-CONTRACT.md).
+
+> Cada linha tem um estado. **`IMPLEMENTADO`** vem com o caminho do arquivo que prova. **`PLANEJADO`**
+> é hipótese de projeto, tirada de um ADR ou do brief, não evidência do repositório. O
+> [`/bootstrap`](../.claude/commands/bootstrap.md) troca `PLANEJADO` por `IMPLEMENTADO` com caminho,
+> ou corrige a linha.
+
+## O produto
+
+**ai-boilerplate-sandbox**: uma ou duas frases sobre o que é e para quem. O resto está no
+[`PROJECT-BRIEF.md`](PROJECT-BRIEF.md).
+
+## Onde procurar
+
+| Você precisa de… | Abra |
+|---|---|
+| As regras (inclusive o modo autônomo) | [`EXECUTION-CONTRACT.md`](EXECUTION-CONTRACT.md) |
+| O que o produto quer e o que está em aberto | [`PROJECT-BRIEF.md`](PROJECT-BRIEF.md) |
+| Uma decisão de plataforma já tomada | [`DECISIONS/`](DECISIONS/README.md) |
+| Padrões de código (o que o lint garante e o checklist de entrega) | [`knowledge/contexts/code.md`](knowledge/contexts/code.md) |
+| Requisitos de segurança, LGPD e checklist | [`knowledge/contexts/security.md`](knowledge/contexts/security.md) |
+| Escalabilidade, resiliência, observabilidade, release e rollback | [`knowledge/README.md`](knowledge/README.md) (contexto por gatilho) |
+| As metas em número (latência, volume, SLO, retenção, limites) | [`NON-FUNCTIONAL-REQUIREMENTS.md`](NON-FUNCTIONAL-REQUIREMENTS.md) |
+| Quando uma demanda precisa de design doc, e o molde | [`features/template/DESIGN.md`](features/template/DESIGN.md) |
+| Uma receita para demanda recorrente | [`knowledge/playbooks/README.md`](knowledge/playbooks/README.md) |
+| Como reportar vulnerabilidade, responder a incidente, escrever postmortem, testar restauração | [`../SECURITY.md`](../SECURITY.md) e [`knowledge/playbooks/`](knowledge/playbooks/README.md) |
+| O threat model de uma milestone | [`threat-models/`](threat-models/README.md) |
+| Registro de tratamento, RIPD, encarregado e aviso de privacidade (LGPD) | [`lgpd/`](lgpd/README.md) |
+| O que uma demanda passada decidiu e entregou | `features/<AAAA-MM-DD>-<slug>/` (`ls` é a linha do tempo) |
+| A próxima demanda, quem está em quê | Issues do GitHub (`gh issue list`), nunca esta pasta |
+
+## Apps e pacotes
+
+| Caminho | Responsabilidade | Estado |
+|---|---|---|
+| `packages/tsconfig` | TypeScript estrito compartilhado (`base.json`) | IMPLEMENTADO |
+| `packages/eslint-config` | Regras de código (`index.mjs`, `selectors.mjs`, `value-selectors.mjs`), com a prova de cada regra em `lint-fixtures/` e `eslint-config.test.ts` | IMPLEMENTADO |
+
+## Ferramental e portões
+
+| Caminho | O que faz | Estado |
+|---|---|---|
+| `eslint.config.mjs` | Lint único da raiz, `codeStandards()` mais os blocos dos módulos | IMPLEMENTADO |
+| `.github/workflows/ci.yml` | CI em PR e na `main`: `detect` (guardas de bootstrap), lint, formatação, typecheck, testes com cobertura, `pnpm audit`, Semgrep, gitleaks e o agregador `ci-ok` | IMPLEMENTADO |
+| `.github/workflows/ai-review.yml` | Revisão por IA no CI, desligada até a variável `AI_REVIEW_ENABLED` valer `true` | IMPLEMENTADO (desligado) |
+| `.github/scripts/` | `review-verdict.mjs`: transforma a primeira linha do relatório da revisão no resultado do check | IMPLEMENTADO |
+| `.githooks/` | `pre-push` recusa push na `main`; `commit-msg` confere Conventional Commits e o rodapé `Refs:`. Ativados pelo `prepare` | IMPLEMENTADO |
+| `.claude/` | Permissões e servidores MCP aprovados por nome (`settings.json`), hook `hooks/guard.mjs`, leituras do modo autônomo (`scripts/next-check.mjs`: proteção da `main` e aprovação da issue), agente `auditor-padroes` com hook de Bash somente leitura, `/next`, `/review`, `/bootstrap`, `/auditar` | IMPLEMENTADO |
+| `.semgrep/` | Regras próprias de SAST, com código de teste anotado | IMPLEMENTADO |
+| `scripts/check-doc-refs.mjs` | Falha se um link da documentação aponta para arquivo que não existe | IMPLEMENTADO |
+| `scripts/check-licenses.mjs` | Falha se um pacote instalado tem licença fora de `.github/license-policy.json` (`security.md` §5) | IMPLEMENTADO |
+| `scripts/check-unicode.mjs` | Falha se um arquivo de texto tem caractere invisível ou bidirecional (`security.md` §7) | IMPLEMENTADO |
+| `.github/renovate.json` | Atualização de dependências, Actions e imagens, sem automerge | IMPLEMENTADO |
+| Tarefa de raiz `test:tooling` | Testes de hooks, scripts e `.gitattributes` com `node:test` | IMPLEMENTADO |
+
+## Stack
+
+IMPLEMENTADO (`package.json` da raiz e de cada pacote, versões exatas): Node 22 (`.nvmrc`,
+`engines`) · pnpm do `packageManager` · Turborepo · TypeScript estrito · ESLint com
+typescript-eslint (regras com tipo) · Prettier · Vitest com `@vitest/coverage-v8`.
+
+## Como executar
+
+```
+nvm use                      # Node do .nvmrc
+corepack enable              # pnpm do packageManager
+pnpm install                 # também ativa os hooks de .githooks/ (script prepare)
+pnpm verify                  # §6: lint, formatação, typecheck, testes, ferramental, docs, build
+pnpm test:coverage           # testes com o piso de cobertura
+pnpm format                  # aplica o Prettier
+```
+
+## Ambientes
+
+| Ambiente | Onde | Quem promove |
+|---|---|---|
+| Local | `pnpm dev` | agente e dev |
+| Produção | PLANEJADO | **só humanos**, nunca o agente |
+
+## Integrações
+
+| Item | Configuração | Sensibilidade | Observações |
+|---|---|---|---|
+
+## Dados pessoais
+
+Inventário exigido pelo `security.md` §4. Campo pessoal novo entra aqui no mesmo PR.
+
+| Campo | Classe | Onde vive | Quem acessa | Retenção e mecanismo de exclusão |
+|---|---|---|---|---|
+
+## Dívidas conhecidas
+
+- **Proteção da `main` no GitHub.** Em repositório público, ou privado em plano pago, configure a
+  proteção exigindo o check `ci-ok` (o `/bootstrap` faz isso com `gh api`). Até lá, o push direto
+  na `main` só é barrado pelos hooks locais, e só onde estão ativos.

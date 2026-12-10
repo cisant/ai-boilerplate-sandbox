@@ -1,0 +1,53 @@
+---
+description: Confirma o mapa com evidência e prepara o GitHub (rótulos e proteção da main), logo depois de aplicar o boilerplate ou quando o mapa estiver desatualizado
+argument-hint: <inicial | revisao>
+---
+
+Use logo depois de aplicar o boilerplate (`inicial`) ou quando o `MAP.md` estiver desatualizado
+(`revisao`). O objetivo é manter o contexto mínimo para as próximas sessões trabalharem com
+segurança, não documentar tudo.
+
+## Passos
+
+1. Leia `AGENTS.md`, contrato, brief, `MAP.md`, `DECISIONS/` e `.sdd/local/` por último.
+2. Inspecione **só em leitura**: `package.json` da raiz, dos apps e dos pacotes, `turbo.json`,
+   `.github/workflows/`, `.env.example`, os testes e os `RECORD.md` recentes. Não abra `.env` nem
+   `.env.*` (exceto `.env.example`).
+3. Identifique, com caminho de arquivo:
+   - apps e pacotes, e se respeitam `knowledge/contexts/`;
+   - comandos **realmente definidos** nos `package.json`, e se batem com o §6 do contrato e com
+     `.claude/settings.json`;
+   - se os pré-requisitos do modo autônomo (contrato §3.2) existem;
+   - divergências entre código, `MAP.md`, `knowledge/`, ADRs e `RECORD.md`;
+   - se a "Próxima restauração testada" do `NON-FUNCTIONAL-REQUIREMENTS.md` já passou
+     ([playbook](../../.sdd/knowledge/playbooks/teste-de-restauracao.md));
+   - no modo `inicial`: placeholders que sobraram (`rg '\{\{[A-Z_]+\}\}'`), seções do brief vazias,
+     metas vazias do `NON-FUNCTIONAL-REQUIREMENTS.md` e o inventário "Dados pessoais" do `MAP.md`.
+4. **No modo `inicial`, entreviste o dev** só sobre o que o repositório não responde, numa rodada
+   agrupada (não uma pergunta por vez): o que o produto é e para quem; se trata dado pessoal ou
+   sensível, e quais; se toma decisão automatizada sobre pessoas (crédito, preço, aprovação,
+   moderação, perfil); quem é o encarregado (LGPD art. 41) e onde o contato dele aparece no
+   produto; volume e tráfego de hoje e se já existem metas de latência e disponibilidade;
+   ambientes e quem promove deploy. **Nunca invente um valor:** o que o dev não souber fica vazio e
+   entra em "Lacunas para o dev". Célula vazia é honesta; palpite vira premissa de toda demanda
+   seguinte.
+5. Rode só o que é barato e seguro (`pnpm verify`).
+6. **No modo `inicial`, o GitHub** (cada item é ação externa: liste e peça aprovação antes):
+   - Rótulos do contrato §3.2: `gh label create <nome> --color <cor> --description <texto>` para os
+     que faltam (`gh label list`).
+   - Proteção da `main`: `gh api repos/{owner}/{repo}/branches/main/protection` para ver o que
+     existe. Se o plano permitir (repositório público ou plano pago), exija o check `ci-ok`, PR
+     antes do merge e histórico linear. Se a API responder 403, registre em `MAP.md` → "Dívidas
+     conhecidas" que a trava é só local.
+   - Varredura de segredos e alertas de dependência do GitHub: confira se estão ligados.
+   - Reporte privado de vulnerabilidade, que o `SECURITY.md` manda usar:
+     `gh api repos/{owner}/{repo}/private-vulnerability-reporting` para ver, `-X PUT` para ligar.
+7. Antes de editar, entregue um relatório com **Evidências**, **Hipóteses**, **Lacunas para o dev**
+   e **Plano de preenchimento** (arquivos que serão alterados).
+8. **Pare e espere aprovação.**
+9. Aprovado: atualize `MAP.md` (`PLANEJADO` → `IMPLEMENTADO` com caminho, ou correção), o §6 do
+   contrato se os comandos mudaram, e `knowledge/` só onde o código provou que estava errado. No
+   modo `inicial`, também o brief, o `NON-FUNCTIONAL-REQUIREMENTS.md`, o inventário "Dados
+   pessoais" e o cabeçalho do `.sdd/lgpd/REGISTRO.md` com as respostas da entrevista, e só com
+   elas.
+10. Se mudou mais que o `MAP.md`, registre como demanda em `.sdd/features/`.
